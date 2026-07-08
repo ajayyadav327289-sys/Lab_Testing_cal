@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HYPHEN QA LAB - Professional Quality Assurance Laboratory Management System">
+    <title>HYPHEN QA LAB - Quality Beyond Standards</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="HYPHEN QA LAB">
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e40af;
+            --primary-blue-dark: #1e3a8a;
+            --accent-orange: #ea580c;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --surface-light: #ffffff;
+            --surface-dark: #1e293b;
+            --text-light: #1e293b;
+            --text-dark: #f8fafc;
+            --border-light: #e2e8f0;
+            --border-dark: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-light);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface-light);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode header {
+            background: var(--surface-dark);
+            border-color: var(--border-dark);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .company-name h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .company-name h1 {
+            color: var(--text-dark);
+        }
+
+        .company-name p {
+            font-size: 0.75rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: var(--surface-dark);
+            border-color: var(--border-dark);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--surface-light);
+            border-bottom: 1px solid var(--border-light);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body.dark-mode nav {
+            background: var(--surface-dark);
+            border-color: var(--border-dark);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            list-style: none;
+        }
+
+        .nav-menu li button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .nav-menu li button {
+            color: var(--text-dark);
+        }
+
+        .nav-menu li button:hover {
+            background: var(--bg-light);
+        }
+
+        body.dark-mode .nav-menu li button:hover {
+            background: var(--bg-dark);
+        }
+
+        .nav-menu li button.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .card {
+            background: var(--surface-dark);
+        }
+
+        .card-header {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        }
+
+        /* Metric Cards */
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .metric-card.orange {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+        }
+
+        .metric-card.green {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .metric-card.red {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .metric-icon {
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+
+        /* BIS Licence Cards */
+        .bis-card {
+            border: 2px solid var(--primary-blue);
+            background: rgba(30, 64, 175, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        body.dark-mode .bis-card {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .bis-card h3 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .bis-card h3 {
+            color: #3b82f6;
+        }
+
+        .bis-card p {
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bis-voltage {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Calculator Grid */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-btn {
+            padding: 1rem;
+            background: var(--surface-light);
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        body.dark-mode .calc-btn {
+            background: var(--surface-dark);
+            border-color: var(--border-dark);
+        }
+
+        .calc-btn:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .calc-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .calc-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--surface-light);
+            color: var(--text-light);
+        }
+
+        body.dark-mode input,
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background: var(--bg-dark);
+            border-color: var(--border-dark);
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        button.btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button.btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        button.btn-primary:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        button.btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        body.dark-mode button.btn-secondary {
+            background: var(--surface-dark);
+            color: var(--text-dark);
+        }
+
+        /* Result Display */
+        .result-box {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface-light);
+            border-top: 1px solid var(--border-light);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        body.dark-mode footer {
+            background: var(--surface-dark);
+            border-color: var(--border-dark);
+        }
+
+        footer p {
+            font-size: 0.875rem;
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .metric-value {
+                font-size: 2rem;
+            }
+
+            .result-value {
+                font-size: 2rem;
+            }
+
+            .company-name h1 {
+                font-size: 0.875rem;
+            }
+
+            .company-name p {
+                font-size: 0.625rem;
+            }
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none;
+        }
+
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        
+        .text-center { text-align: center; }
+        .text-sm { font-size: 0.875rem; }
+        .font-bold { font-weight: 700; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">H</div>
+                <div class="company-name">
+                    <h1>HYPHEN CABLE INDUSTRIES PVT. LTD.</h1>
+                    <p>HYPHEN QA LAB • Quality Beyond Standards</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-menu" id="navMenu">
+            <li><button class="active" onclick="showPage('dashboard')">📊 Dashboard</button></li>
+            <li><button onclick="showPage('samples')">🧪 Samples</button></li>
+            <li><button onclick="showPage('bis-licences')">🎯 BIS Licences</button></li>
+            <li><button onclick="showPage('calculators')">🧮 Calculators</button></li>
+            <li><button onclick="showPage('raw-material')">📦 Raw Material</button></li>
+            <li><button onclick="showPage('finished-goods')">⚡ Cable Testing</button></li>
+            <li><button onclick="showPage('reports')">📄 Reports</button></li>
+            <li><button onclick="showPage('settings')">⚙️ Settings</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container" id="mainContent">
+            <!-- Content will be loaded here dynamically -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>© 2026 HYPHEN CABLE INDUSTRIES PVT. LTD.</strong></p>
+            <p>HYPHEN QA LAB v1.0 • Quality Beyond Standards</p>
+            <p>Professional Quality Assurance Laboratory Management System</p>
+        </div>
+    </footer>
+
+    <script>
+        // BIS Standards Data
+        const BIS_STANDARDS = {
+            'IS-398-1': {
+                name: 'IS 398 Part 1',
+                description: 'PVC Insulated (Rigid & Flexible) Cables',
+                voltage: '1100V',
+                tests: ['Conductor Resistance', 'Insulation Resistance', 'High Voltage Test', 'Tensile Strength']
+            },
+            'IS-398-2': {
+                name: 'IS 398 Part 2',
+                description: 'PVC Insulated Cables',
+                voltage: '3300V',
+                tests: ['Conductor Resistance', 'Insulation Resistance', 'High Voltage Test', 'Heat Shock Test']
+            },
+            'IS-398-4': {
+                name: 'IS 398 Part 4',
+                description: 'PVC Insulated Armoured Cables',
+                voltage: '1100V',
+                tests: ['Conductor Resistance', 'Insulation Resistance', 'High Voltage Test', 'Armour Test']
+            },
+            'IS-694': {
+                name: 'IS 694',
+                description: 'PVC Insulated Cables for Working Voltage up to 1100V',
+                voltage: '1100V',
+                tests: ['Conductor Resistance', 'Insulation Resistance', 'High Voltage Test', 'Insulation Thickness']
+            },
+            'IS-1554-2': {
+                name: 'IS 1554 Part 2',
+                description: 'PVC Insulated (Heavy Duty) Cables',
+                voltage: '3.3kV to 11kV',
+                tests: ['Conductor Resistance', 'Insulation Resistance', 'High Voltage Test', 'Partial Discharge']
+            },
+            'IS-7098-1': {
+                name: 'IS 7098 Part 1',
+                description: 'XLPE Insulated Cables',
+                voltage: '1.1kV to 33kV',
+                tests: ['Conductor Resistance', 'Insulation Resistance', 'High Voltage Test', 'Hot Set Test']
+            },
+            'IS-14225': {
+                name: 'IS 14225',
+                description: 'PVC Sheathed Cables for Working Voltage up to 1100V',
+                voltage: '1100V',
+                tests: ['Conductor Resistance', 'Insulation Resistance', 'High Voltage Test', 'Sheath Resistance']
+            }
+        };
+
+        // LocalStorage Helper
+        const storage = {
+            get: (key) => {
+                try {
+                    return JSON.parse(localStorage.getItem('hyphen-' + key) || '[]');
+                } catch {
+                    return [];
+                }
+            },
+            set: (key, data) => {
+                localStorage.setItem('hyphen-' + key, JSON.stringify(data));
+            }
+        };
+
+        // Theme Management
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('hyphen-theme', isDark ? 'dark' : 'light');
+        }
+
+        // Load saved theme
+        if (localStorage.getItem('hyphen-theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeToggle').textContent = '☀️';
+        }
+
+        // Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Navigation
+        function showPage(page) {
+            // Update active nav button
+            document.querySelectorAll('.nav-menu button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+
+            // Load page content
+            const content = document.getElementById('mainContent');
+            
+            switch(page) {
+                case 'dashboard':
+                    content.innerHTML = getDashboardHTML();
+                    break;
+                case 'samples':
+                    content.innerHTML = getSamplesHTML();
+                    break;
+                case 'bis-licences':
+                    content.innerHTML = getBISLicencesHTML();
+                    break;
+                case 'calculators':
+                    content.innerHTML = getCalculatorsHTML();
+                    break;
+                case 'raw-material':
+                    content.innerHTML = getRawMaterialHTML();
+                    break;
+                case 'finished-goods':
+                    content.innerHTML = getFinishedGoodsHTML();
+                    break;
+                case 'reports':
+                    content.innerHTML = getReportsHTML();
+                    break;
+                case 'settings':
+                    content.innerHTML = getSettingsHTML();
+                    break;
+            }
+        }
+
+        // Dashboard HTML
+        function getDashboardHTML() {
+            const samples = storage.get('samples');
+            const reports = storage.get('reports');
+            
+            const today = new Date().toISOString().split('T')[0];
+            const todaySamples = samples.filter(s => s.date === today);
+            const todayReports = reports.filter(r => r.date === today);
+            const passedReports = todayReports.filter(r => r.result === 'PASS');
+            const failedReports = todayReports.filter(r => r.result === 'FAIL');
+            
+            return `
+                <h2 class="page-title">Laboratory Dashboard</h2>
+                
+                <div class="grid grid-2">
+                    <div class="metric-card">
+                        <div class="metric-icon">🧪</div>
+                        <div class="metric-value">${todaySamples.length}</div>
+                        <div class="metric-label">Today's Samples</div>
+                    </div>
+                    <div class="metric-card green">
+                        <div class="metric-icon">📄</div>
+                        <div class="metric-value">${todayReports.length}</div>
+                        <div class="metric-label">Today's Reports</div>
+                    </div>
+                    <div class="metric-card green">
+                        <div class="metric-icon">✅</div>
+                        <div class="metric-value">${passedReports.length}</div>
+                        <div class="metric-label">Tests Passed</div>
+                    </div>
+                    <div class="metric-card red">
+                        <div class="metric-icon">❌</div>
+                        <div class="metric-value">${failedReports.length}</div>
+                        <div class="metric-label">Tests Failed</div>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <div class="card-header">🎯 BIS Licences (7)</div>
+                    <div class="grid grid-3">
+                        ${Object.entries(BIS_STANDARDS).map(([key, std]) => `
+                            <div class="bis-card">
+                                <h3>${std.name}</h3>
+                                <p class="text-sm">${std.description}</p>
+                                <span class="bis-voltage">${std.voltage}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <div class="card-header">📊 Laboratory Performance</div>
+                    <div class="grid grid-2">
+                        <div>
+                            <p class="text-sm mb-1"><strong>Total Samples:</strong> ${samples.length}</p>
+                            <p class="text-sm mb-1"><strong>Total Reports:</strong> ${reports.length}</p>
+                            <p class="text-sm mb-1"><strong>Pass Rate:</strong> ${reports.length ? Math.round((reports.filter(r => r.result === 'PASS').length / reports.length) * 100) : 0}%</p>
+                        </div>
+                        <div>
+                            <p class="text-sm mb-1"><strong>BIS Standards:</strong> 7</p>
+                            <p class="text-sm mb-1"><strong>Calculators:</strong> 12</p>
+                            <p class="text-sm mb-1"><strong>Status:</strong> <span style="color: #059669;">Active ✅</span></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Samples HTML
+        function getSamplesHTML() {
+            const samples = storage.get('samples');
+            return `
+                <h2 class="page-title">Sample Register</h2>
+                
+                <div class="card">
+                    <div class="card-header">➕ Add New Sample</div>
+                    <form onsubmit="addSample(event)">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Sample Number *</label>
+                                <input type="text" name="sampleNumber" required placeholder="SM-2026-001">
+                            </div>
+                            <div class="form-group">
+                                <label>Sample Type *</label>
+                                <select name="sampleType" required>
+                                    <option value="raw_material">Raw Material</option>
+                                    <option value="finished_goods">Finished Goods</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Material/Cable Type *</label>
+                                <input type="text" name="materialType" required placeholder="Copper Wire">
+                            </div>
+                            <div class="form-group">
+                                <label>Customer Name</label>
+                                <input type="text" name="customerName" placeholder="Customer Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Batch Number</label>
+                                <input type="text" name="batchNumber" placeholder="BATCH-001">
+                            </div>
+                            <div class="form-group">
+                                <label>Date Received *</label>
+                                <input type="date" name="date" required value="${new Date().toISOString().split('T')[0]}">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Sample</button>
+                    </form>
+                </div>
+
+                <div class="card mt-2">
+                    <div class="card-header">📋 All Samples (${samples.length})</div>
+                    ${samples.length === 0 ? '<p class="text-center">No samples yet. Add your first sample above.</p>' : `
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: rgba(30, 64, 175, 0.1);">
+                                        <th style="padding: 0.75rem; text-align: left;">Sample No.</th>
+                                        <th style="padding: 0.75rem; text-align: left;">Type</th>
+                                        <th style="padding: 0.75rem; text-align: left;">Material</th>
+                                        <th style="padding: 0.75rem; text-align: left;">Customer</th>
+                                        <th style="padding: 0.75rem; text-align: left;">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${samples.map(s => `
+                                        <tr style="border-top: 1px solid var(--border-light);">
+                                            <td style="padding: 0.75rem; font-weight: 600;">${s.sampleNumber}</td>
+                                            <td style="padding: 0.75rem;">${s.sampleType === 'raw_material' ? 'Raw Material' : 'Finished Goods'}</td>
+                                            <td style="padding: 0.75rem;">${s.materialType}</td>
+                                            <td style="padding: 0.75rem;">${s.customerName || '-'}</td>
+                                            <td style="padding: 0.75rem;">${new Date(s.date).toLocaleDateString('en-IN')}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        // BIS Licences HTML
+        function getBISLicencesHTML() {
+            return `
+                <h2 class="page-title">🎯 BIS Licences - Indian Standards</h2>
+                
+                ${Object.entries(BIS_STANDARDS).map(([key, std]) => `
+                    <div class="card mb-2">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">${std.name}</h3>
+                        <p style="margin-bottom: 1rem;"><strong>Description:</strong> ${std.description}</p>
+                        <p style="margin-bottom: 1rem;"><strong>Voltage Rating:</strong> <span class="bis-voltage">${std.voltage}</span></p>
+                        <div>
+                            <strong>Required Tests:</strong>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                ${std.tests.map(test => `<li style="margin-bottom: 0.25rem;">${test}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Calculators HTML
+        function getCalculatorsHTML() {
+            return `
+                <h2 class="page-title">🧮 Smart Engineering Calculators</h2>
+                
+                <div class="calc-grid">
+                    <div class="calc-btn active" onclick="showCalculator('smart')">
+                        <div class="calc-icon">🎯</div>
+                        <div class="calc-name">Smart Calculator</div>
+                    </div>
+                    <div class="calc-btn" onclick="showCalculator('resistance')">
+                        <div class="calc-icon">⚡</div>
+                        <div class="calc-name">Resistance</div>
+                    </div>
+                    <div class="calc-btn" onclick="showCalculator('voltage-drop')">
+                        <div class="calc-icon">📉</div>
+                        <div class="calc-name">Voltage Drop</div>
+                    </div>
+                    <div class="calc-btn" onclick="showCalculator('weight')">
+                        <div class="calc-icon">⚖️</div>
+                        <div class="calc-name">Cable Weight</div>
+                    </div>
+                    <div class="calc-btn" onclick="showCalculator('current')">
+                        <div class="calc-icon">🔌</div>
+                        <div class="calc-name">Current Rating</div>
+                    </div>
+                    <div class="calc-btn" onclick="showCalculator('area')">
+                        <div class="calc-icon">📐</div>
+                        <div class="calc-name">Conductor Area</div>
+                    </div>
+                </div>
+
+                <div id="calculatorContent" class="card">
+                    ${getSmartCalculatorHTML()}
+                </div>
+            `;
+        }
+
+        // Smart Calculator HTML
+        function getSmartCalculatorHTML() {
+            return `
+                <div class="card-header">🎯 Smart Universal Calculator</div>
+                <form onsubmit="calculateSmart(event)">
+                    <div class="form-group">
+                        <label>Test Type</label>
+                        <select name="testType" onchange="updateSmartCalcFields(this.value)">
+                            <option value="resistance">Conductor Resistance</option>
+                            <option value="voltage-drop">Voltage Drop</option>
+                            <option value="weight">Cable Weight</option>
+                            <option value="current">Current Capacity</option>
+                        </select>
+                    </div>
+                    <div id="smartFields">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Conductor Diameter (mm)</label>
+                                <input type="number" step="0.01" name="diameter" placeholder="1.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Length (meters)</label>
+                                <input type="number" step="0.01" name="length" placeholder="1000">
+                            </div>
+                            <div class="form-group">
+                                <label>Material</label>
+                                <select name="material">
+                                    <option value="copper">Copper</option>
+                                    <option value="aluminium">Aluminium</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Calculate</button>
+                </form>
+                <div id="smartResult"></div>
+            `;
+        }
+
+        // Calculate Smart
+        function calculateSmart(e) {
+            e.preventDefault();
+            const form = e.target;
+            const testType = form.testType.value;
+            let result = '';
+
+            if (testType === 'resistance') {
+                const dia = parseFloat(form.diameter.value);
+                const len = parseFloat(form.length.value);
+                const material = form.material.value;
+                const area = Math.PI * (dia / 2) * (dia / 2);
+                const resistivity = material === 'copper' ? 0.01724 : 0.02826;
+                const resistance = (resistivity * len) / area;
+                result = `<div class="result-box">
+                    <div class="result-label">Conductor Resistance</div>
+                    <div class="result-value">${resistance.toFixed(4)} Ω</div>
+                    <p style="margin-top: 0.5rem; font-size: 0.875rem;">Area: ${area.toFixed(4)} mm²</p>
+                </div>`;
+            }
+
+            document.getElementById('smartResult').innerHTML = result;
+        }
+
+        // Update Smart Calculator Fields
+        function updateSmartCalcFields(type) {
+            const fieldsDiv = document.getElementById('smartFields');
+            let html = '';
+
+            switch(type) {
+                case 'resistance':
+                    html = `
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Conductor Diameter (mm)</label>
+                                <input type="number" step="0.01" name="diameter" placeholder="1.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Length (meters)</label>
+                                <input type="number" step="0.01" name="length" placeholder="1000">
+                            </div>
+                            <div class="form-group">
+                                <label>Material</label>
+                                <select name="material">
+                                    <option value="copper">Copper</option>
+                                    <option value="aluminium">Aluminium</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'voltage-drop':
+                    html = `
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Current (A)</label>
+                                <input type="number" step="0.01" name="current" placeholder="16">
+                            </div>
+                            <div class="form-group">
+                                <label>Length (meters)</label>
+                                <input type="number" step="0.01" name="length" placeholder="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Resistance (Ω/km)</label>
+                                <input type="number" step="0.01" name="resistance" placeholder="12.1">
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'weight':
+                    html = `
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Conductor Diameter (mm)</label>
+                                <input type="number" step="0.01" name="diameter" placeholder="1.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Cores</label>
+                                <input type="number" name="cores" placeholder="3">
+                            </div>
+                            <div class="form-group">
+                                <label>Material</label>
+                                <select name="material">
+                                    <option value="copper">Copper</option>
+                                    <option value="aluminium">Aluminium</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'current':
+                    html = `
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Cross-sectional Area (mm²)</label>
+                                <input type="number" step="0.01" name="area" placeholder="2.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Installation Method</label>
+                                <select name="method">
+                                    <option value="air">In Air</option>
+                                    <option value="ground">In Ground</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+
+            fieldsDiv.innerHTML = html;
+        }
+
+        // Show Calculator
+        function showCalculator(type) {
+            document.querySelectorAll('.calc-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.calc-btn').classList.add('active');
+
+            const content = document.getElementById('calculatorContent');
+            content.innerHTML = getSmartCalculatorHTML();
+        }
+
+        // Raw Material HTML
+        function getRawMaterialHTML() {
+            return `
+                <h2 class="page-title">📦 Raw Material Testing</h2>
+                <div class="card">
+                    <div class="card-header">Supported Materials</div>
+                    <div class="grid grid-4">
+                        ${['Copper Rod', 'Copper Wire', 'Aluminium Rod', 'Aluminium Wire', 'PVC Compound', 'HR PVC', 'FR PVC', 'FRLS PVC', 'XLPE Compound', 'HFFR Compound', 'LSZH Compound', 'PE Compound'].map(mat => `
+                            <div style="padding: 1rem; background: rgba(30, 64, 175, 0.05); border-radius: 8px; text-align: center;">
+                                <strong>${mat}</strong>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Finished Goods HTML
+        function getFinishedGoodsHTML() {
+            return `
+                <h2 class="page-title">⚡ Finished Cable Testing</h2>
+                <div class="card">
+                    <div class="card-header">Supported Cable Types</div>
+                    <div class="grid grid-3">
+                        ${['House Wire', 'PVC Cable', 'XLPE Cable', 'Control Cable', 'Power Cable', 'LT Cable', 'HT Cable', 'Flexible Cable', 'Armoured Cable'].map(cable => `
+                            <div style="padding: 1rem; background: rgba(30, 64, 175, 0.05); border-radius: 8px; text-align: center;">
+                                <strong>${cable}</strong>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Reports HTML
+        function getReportsHTML() {
+            const reports = storage.get('reports');
+            return `
+                <h2 class="page-title">📄 Test Reports</h2>
+                <div class="card">
+                    <div class="card-header">All Reports (${reports.length})</div>
+                    ${reports.length === 0 ? '<p class="text-center">No reports generated yet.</p>' : `
+                        <div>
+                            ${reports.map(r => `
+                                <div style="padding: 1rem; margin-bottom: 0.5rem; background: rgba(30, 64, 175, 0.05); border-radius: 8px;">
+                                    <strong>${r.reportNumber}</strong> - ${r.cableType} (${r.result})
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        // Settings HTML
+        function getSettingsHTML() {
+            return `
+                <h2 class="page-title">⚙️ Settings</h2>
+                <div class="card">
+                    <div class="card-header">Application Settings</div>
+                    <div class="form-group">
+                        <label>Theme</label>
+                        <button onclick="toggleTheme()" class="btn btn-primary">Toggle Dark/Light Mode</button>
+                    </div>
+                    <div class="form-group mt-2">
+                        <label>Data Management</label>
+                        <button onclick="backupData()" class="btn btn-secondary">📥 Backup Data</button>
+                        <button onclick="clearData()" class="btn btn-secondary" style="margin-left: 0.5rem;">🗑️ Clear All Data</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add Sample
+        function addSample(e) {
+            e.preventDefault();
+            const form = e.target;
+            const samples = storage.get('samples');
+            
+            samples.push({
+                id: Date.now(),
+                sampleNumber: form.sampleNumber.value,
+                sampleType: form.sampleType.value,
+                materialType: form.materialType.value,
+                customerName: form.customerName.value,
+                batchNumber: form.batchNumber.value,
+                date: form.date.value
+            });
+            
+            storage.set('samples', samples);
+            alert('Sample saved successfully!');
+            form.reset();
+            showPage('samples');
+        }
+
+        // Backup Data
+        function backupData() {
+            const data = {
+                samples: storage.get('samples'),
+                reports: storage.get('reports'),
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hyphen-qa-lab-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+        }
+
+        // Clear Data
+        function clearData() {
+            if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+                localStorage.clear();
+                alert('All data cleared!');
+                location.reload();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('dashboard');
+        });
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
